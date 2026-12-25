@@ -2172,3 +2172,12 @@ only sees declared surfaces (pinned in `tests/test_retired_surface.py`). The nam
 
 **Order for a removal:** take the probe out of the collector first, then deploy inside the 30 minute silence
 window. The other way round, ingest rejects the collector's batches.
+
+## 2026-12-25 — `cron:gcal-sync` retired from the board
+
+**Why:** Kevin no longer uses the HackFW calendar sync, so its job is being switched off on the Mac. The
+surface is gone from `infra/collector/collectors.json`; the other 10 stay. Same order as above: the probe
+leaves the Mac collector's own config first, then the deploy, then the job stops.
+
+**Mind the base:** the live service was built on 2026-12-23 from `chore/retire-devpost-surface`, not from
+`main`. A deploy of `main` without that branch would put `cron:devpost` back and mail its fault daily.
