@@ -3,7 +3,8 @@
 ``cron:devpost`` watched a job that was switched off on purpose on 2026-12-21,
 and kept mailing a fault about it daily. Removing the surface from the
 declaration is the whole retirement: the store still holds its old faults and an
-open send record, and neither may page anybody again.
+open send record, and neither may page anybody again. ``cron:gcal-sync`` went the
+same way on 2026-12-25, when its calendar was no longer in use.
 """
 
 from __future__ import annotations
@@ -63,13 +64,12 @@ def _sweep(surfaces: tuple[str, ...]) -> tuple[RecordingAlarm, tuple[str, ...]]:
     return alarm, report.undeclared
 
 
-def test_the_shipped_declaration_drops_devpost_and_keeps_every_other_surface() -> None:
+def test_the_shipped_declaration_drops_the_retired_and_keeps_every_other_surface() -> None:
     (mac,) = load_expectations(DECLARATION)
 
     assert mac.surfaces == (
         "host:mac/disk",
         "cron:morning-brief",
-        "cron:gcal-sync",
         "backup:baserow",
         "cron:comms-freshness",
         "service:staging-queue",
