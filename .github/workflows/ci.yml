@@ -33,5 +33,7 @@ jobs:
 
       - name: arch check --strict
         run: |
-          pip install bpsai-pair==2.42.0
+          # typer 0.29 dropped Option(click_type=...), which bpsai-pair
+          # still calls at import, so the check crashed before it ran.
+          pip install "bpsai-pair==2.42.0" "typer<0.29"
           bpsai-pair arch check --strict

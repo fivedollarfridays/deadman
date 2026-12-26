@@ -8,12 +8,10 @@
       "surfaces": [
         "host:mac/disk",
         "cron:morning-brief",
-        "cron:gcal-sync",
         "backup:baserow",
         "cron:comms-freshness",
         "service:staging-queue",
         "cron:kai-cadence",
-        "cron:devpost",
         "cron:digest-hackfw",
         "cron:digest-tmb",
         "cron:digest-fwdao",

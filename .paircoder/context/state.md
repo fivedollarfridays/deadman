@@ -2159,3 +2159,25 @@ account names, and rewriting them would be a much larger, unrequested change.
 
 **Proven:** 749 passed, ruff check and format clean; `arch check`/`check-wiring`/`check-provenance` findings
 on `src/deadman` are unchanged from `main` (no `src/` files were touched by this task). Not merged.
+
+## 2026-12-23 — `cron:devpost` retired from the board
+
+**Why:** the job was switched off on purpose on 2026-12-21 (its event is over), so the board mailed a true but
+useless fault about it every day. The surface is gone from `infra/collector/collectors.json`; the matching
+probe is removed from the Mac collector's own config, which is not in this repo.
+
+**What stays in the store:** the old evidence and the open send record. Neither can alarm, because `evaluate`
+only sees declared surfaces (pinned in `tests/test_retired_surface.py`). The name shows in the board's
+`undeclared_surfaces` list, which is not counted as a fault or a blind spot.
+
+**Order for a removal:** take the probe out of the collector first, then deploy inside the 30 minute silence
+window. The other way round, ingest rejects the collector's batches.
+
+## 2026-12-25 — `cron:gcal-sync` retired from the board
+
+**Why:** Kevin no longer uses the HackFW calendar sync, so its job is being switched off on the Mac. The
+surface is gone from `infra/collector/collectors.json`; the other 10 stay. Same order as above: the probe
+leaves the Mac collector's own config first, then the deploy, then the job stops.
+
+**Mind the base:** the live service was built on 2026-12-23 from `chore/retire-devpost-surface`, not from
+`main`. A deploy of `main` without that branch would put `cron:devpost` back and mail its fault daily.
