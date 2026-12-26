@@ -4,7 +4,8 @@
 and kept mailing a fault about it daily. Removing the surface from the
 declaration is the whole retirement: the store still holds its old faults and an
 open send record, and neither may page anybody again. ``cron:gcal-sync`` went the
-same way on 2026-12-25, when its calendar was no longer in use.
+same way on 2026-12-25, when its calendar was no longer in use, and so did the
+three ``cron:digest-*`` surfaces and ``cron:door``, whose pages nobody opened.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from deadman.verify.expectations import CollectorExpectation, load_expectations
 DECLARATION = Path(__file__).parents[1] / "infra" / "collector" / "collectors.json"
 NOW = datetime(2026, 12, 24, 4, 0, tzinfo=timezone.utc)
 RETIRED = "cron:devpost"
-KEPT = "cron:door"
+KEPT = "cron:kai-cadence"
 
 
 class RecordingAlarm:
@@ -74,10 +75,6 @@ def test_the_shipped_declaration_drops_the_retired_and_keeps_every_other_surface
         "cron:comms-freshness",
         "service:staging-queue",
         "cron:kai-cadence",
-        "cron:digest-hackfw",
-        "cron:digest-tmb",
-        "cron:digest-fwdao",
-        "cron:door",
     )
 
 
